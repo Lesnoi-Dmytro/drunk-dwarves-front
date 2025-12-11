@@ -9,14 +9,12 @@ $dark: #000;
 $white: #fff;
 
 // Box-shadow
-$box-shadow:
-  0px 4px 25px rgba(0, 184, 178, 0.05),
-  0px 4px 25px rgba(0, 0, 0, 0.05);
+$box-shadow: 0px 4px 25px rgba(0, 184, 178, 0.05), 0px 4px 25px rgba(0, 0, 0, 0.05);
 
 // Container properties
 $border-radius: 8px;
 $container-gap: 10px;
-$padding: 20px;
+$padding: 16px;
 
 // Font
 $font-primary: Railway, sans-serif;
@@ -29,6 +27,7 @@ $font-sizes: (
   'lg': 16px,
   'xl': 24px,
 );
+
 $font-weights: (
   'light': 300,
   'semimedium': 400,

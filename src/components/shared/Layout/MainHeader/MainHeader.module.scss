@@ -1,0 +1,38 @@
+@use '@styles/mixins' as mixins;
+@use '@styles/variables' as vars;
+
+.container {
+  @include mixins.flex-row();
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 1;
+  padding: 16px 32px;
+  background-color: var(--color-panel);
+  border-bottom: solid 1px var(--base-card-classic-border-color);
+
+  .content {
+    @include mixins.flex-row(center, space-between);
+    width: 100%;
+    height: 100%;
+  }
+
+  .actions {
+    @include mixins.flex-row(center);
+    gap: vars.$container-gap;
+  }
+
+  .logo {
+    @include mixins.flex-row(center);
+    gap: vars.$container-gap;
+
+    svg {
+      @include mixins.icon-size(42px);
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin: 0;
+    }
+  }
+}
