@@ -1,0 +1,82 @@
+@use 'sass:map';
+@use '@styles/mixins' as mixins;
+@use '@styles/variables' as vars;
+
+.rollerOverlay {
+  @include mixins.flex-row(flex-start, center);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 40px;
+  background-color: color-mix(in srgb, var(--neutral-bg) 50%, transparent);
+  animation: pop-up 0.3s ease-in-out;
+  transition: opacity 0.3s ease-in-out;
+
+  &.hidden {
+    display: none;
+  }
+
+  &.hideFading {
+    animation: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.leftAction,
+.rightAction {
+  position: absolute;
+  top: 8px;
+  z-index: 2;
+}
+
+.leftAction {
+  left: 8px;
+}
+
+.rightAction {
+  right: 8px;
+}
+
+.diceList {
+  @include mixins.flex-row(center, center);
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  font-size: map.get(vars.$font-sizes, 'xl');
+  user-select: none;
+}
+
+.dieRoll {
+  @include mixins.flex-row(center, center);
+  gap: 8px;
+  height: 32px;
+  padding: 0 4px 0 8px;
+  border: 2px solid var(--primary-border);
+  border-radius: vars.$border-radius;
+}
+
+.dieRollAction {
+  margin: 0 -2px;
+}
+
+.removeDieAction {
+  margin-left: -8px;
+}
+
+.dieTypeIcon {
+  @include mixins.icon-size(24px);
+  color: var(--neutral-text);
+}
+
+@keyframes pop-up {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,35 @@
+@use '@styles/mixins' as mixins;
+@use '@styles/variables' as vars;
+@use '@styles/placeholders' as *;
+
+.container {
+  @extend %flex-grow;
+  @include mixins.flex-column();
+
+  .searchContainer {
+    @include mixins.flex-row(center, center);
+    width: 100%;
+    z-index: 1;
+    padding-bottom: 20px;
+
+    .search {
+      width: 500px;
+    }
+  }
+
+  .projectsContainer {
+    @extend %flex-grow;
+    @include mixins.flex-row(flex-start, center);
+    flex-wrap: wrap;
+    column-gap: 4%;
+    row-gap: 40px;
+    overflow: auto;
+    padding-top: 30px;
+
+    .projectCard {
+      width: 22%;
+      height: 100%;
+      height: 500px;
+    }
+  }
+}

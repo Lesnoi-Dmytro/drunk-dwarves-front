@@ -27,7 +27,7 @@
   }
 }
 
-@mixin icon-size($size) {
+@mixin icon-size($size: 24px) {
   width: $size;
   height: $size;
   font-size: $size;

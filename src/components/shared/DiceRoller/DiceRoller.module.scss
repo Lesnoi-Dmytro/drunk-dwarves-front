@@ -1,0 +1,50 @@
+@use '@styles/mixins' as mixins;
+
+$width: 380px;
+$height: 500px;
+
+.container {
+  @include mixins.flex-row();
+  gap: 16px;
+}
+
+.rollerContainer {
+  width: fit-content;
+  border: 1px solid var(--neutral-border-subtle);
+  border-radius: 10px;
+  background-color: var(--neutral-element);
+  overflow: hidden;
+}
+
+.diceBox {
+  position: relative;
+  width: $width;
+  height: $height;
+
+  canvas {
+    width: $width;
+    height: $height;
+  }
+}
+
+.actions {
+  @include mixins.flex-row(center);
+}
+
+.rollButton {
+  flex: 1;
+  border-radius: 0;
+}
+
+.rollDiceIcon {
+  @include mixins.icon-size(24px);
+}
+
+.refreshIcon {
+  @include mixins.icon-size(32px);
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: rotate(-90deg);
+  }
+}

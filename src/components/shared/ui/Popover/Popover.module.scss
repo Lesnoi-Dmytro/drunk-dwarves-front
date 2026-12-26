@@ -1,0 +1,8 @@
+@use '@styles/popup' as popup;
+
+@layer components {
+  .content {
+    @include popup.surface();
+    padding: 16px;
+  }
+}

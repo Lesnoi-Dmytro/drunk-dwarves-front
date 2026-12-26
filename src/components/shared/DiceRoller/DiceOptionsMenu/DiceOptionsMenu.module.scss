@@ -1,0 +1,30 @@
+@use '@styles/mixins' as mixins;
+@use '@styles/variables' as vars;
+
+.optionsBox {
+  @include mixins.flex-column();
+  gap: 8px;
+  height: 100%;
+  padding: 8px;
+  border: 1px solid var(--neutral-border-subtle);
+  border-radius: vars.$border-radius;
+  background: var(--neutral-bg-subtle);
+}
+
+.dieOption {
+  position: relative;
+}
+
+.useCount {
+  @include mixins.flex-row(center, center);
+  position: absolute;
+  height: 24px;
+  min-width: 24px;
+  top: -8px;
+  right: -8px;
+  padding: 2px;
+  border-radius: 100%;
+  background: var(--neutral-bg-subtle);
+  border: 1px solid var(--neutral-border-subtle);
+  line-height: 1;
+}

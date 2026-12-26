@@ -1,0 +1,207 @@
+@use '@styles/mixins' as mixins;
+@use '@styles/variables' as vars;
+
+// Layered so that a className passed by a consumer always overrides these styles.
+@layer components {
+  .button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: vars.$border-radius;
+    background: transparent;
+    font: inherit;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    --icon-size: 20px;
+
+    &:focus-visible {
+      outline: 2px solid var(--primary-border-strong);
+      outline-offset: 2px;
+    }
+
+    :where(svg) {
+      flex-shrink: 0;
+      @include mixins.icon-size(var(--icon-size));
+    }
+  }
+
+  .sm {
+    height: 24px;
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .md {
+    height: 32px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .lg {
+    height: 40px;
+    padding: 0 16px;
+    font-size: 16px;
+  }
+
+  .icon {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+  }
+
+  .icon-sm {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+  }
+
+  .icon-lg {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+
+  .sm,
+  .icon-sm {
+    --icon-size: 16px;
+  }
+
+  // Sparse is the default look. Less padding leaves more of the button to the icon.
+  .dense {
+    --icon-size: 24px;
+
+    &.sm,
+    &.icon-sm {
+      --icon-size: 18px;
+    }
+
+    &.sm {
+      padding: 0 4px;
+    }
+
+    &.md {
+      padding: 0 6px;
+    }
+
+    &.lg {
+      padding: 0 8px;
+    }
+  }
+
+  .tight {
+    --icon-size: 28px;
+
+    &.sm,
+    &.icon-sm {
+      --icon-size: 20px;
+    }
+
+    &.sm,
+    &.md {
+      padding: 0 2px;
+    }
+
+    &.lg {
+      padding: 0 4px;
+    }
+  }
+
+  .solid,
+  .classic {
+    background: var(--primary-solid);
+    color: var(--primary-on-solid);
+
+    &:hover {
+      background: var(--primary-solid-hover);
+    }
+  }
+
+  .classic {
+    background-image: linear-gradient(transparent 50%, rgba(0, 0, 0, 0.1));
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.3),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.2),
+      0 1px 2px rgba(0, 0, 0, 0.2);
+
+    &:hover {
+      background-image: linear-gradient(transparent 50%, rgba(0, 0, 0, 0.1));
+    }
+  }
+
+  .soft {
+    background: var(--primary-element-alpha);
+    color: var(--primary-text-muted);
+
+    &:hover {
+      background: var(--primary-element-hover-alpha);
+    }
+
+    &:active {
+      background: var(--primary-element-active-alpha);
+    }
+  }
+
+  .surface {
+    background: var(--primary-surface);
+    box-shadow: inset 0 0 0 1px var(--primary-border-alpha);
+    color: var(--primary-text-muted);
+
+    &:hover {
+      box-shadow: inset 0 0 0 1px var(--primary-border-strong-alpha);
+    }
+
+    &:active {
+      background: var(--primary-element-alpha);
+    }
+  }
+
+  .outline {
+    box-shadow: inset 0 0 0 1px var(--primary-border-strong-alpha);
+    color: var(--primary-text-muted);
+
+    &:hover {
+      background: var(--primary-bg-subtle-alpha);
+    }
+
+    &:active {
+      background: var(--primary-element-alpha);
+    }
+
+    &.icon,
+    &.icon-sm,
+    &.icon-lg {
+      box-shadow: inset 0 0 0 1px var(--neutral-border);
+      color: var(--neutral-text);
+
+      &:hover {
+        box-shadow: inset 0 0 0 1px var(--primary-solid);
+        color: var(--primary-solid);
+      }
+    }
+  }
+
+  .ghost {
+    color: var(--primary-text-muted);
+
+    &:hover {
+      background: var(--primary-element-alpha);
+    }
+
+    &:active {
+      background: var(--primary-element-hover-alpha);
+    }
+  }
+
+  .button:disabled {
+    background: var(--neutral-element-alpha);
+    box-shadow: none;
+    color: var(--neutral-solid);
+    cursor: not-allowed;
+  }
+}

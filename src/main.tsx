@@ -1,13 +1,15 @@
-import MuiConfig from '@/config/MuiConfig.tsx';
+// Must stay the first import: it declares the CSS layer order used by the components.
+import './index.scss';
+import { AppContextProvider } from '@/context/AppContext.tsx';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
-import './index.scss';
+import './config/i18nConfig.ts';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <MuiConfig>
+    <AppContextProvider>
       <App />
-    </MuiConfig>
+    </AppContextProvider>
   </StrictMode>,
 );
