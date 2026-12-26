@@ -8,8 +8,8 @@
   width: 100%;
   z-index: 1;
   padding: 16px 32px;
-  background-color: var(--color-panel);
-  border-bottom: solid 1px var(--base-card-classic-border-color);
+  background-color: var(--neutral-surface);
+  border-bottom: solid 1px var(--neutral-border-subtle-alpha);
 
   .content {
     @include mixins.flex-row(center, space-between);
@@ -27,7 +27,7 @@
     gap: vars.$container-gap;
 
     svg {
-      @include mixins.icon-size(42px);
+      @include mixins.icon-size(40px);
     }
 
     h1 {
@@ -35,4 +35,17 @@
       margin: 0;
     }
   }
+}
+
+.diceRollerContainer {
+  padding: 0;
+  outline: none;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.userAvatarButton {
+  cursor: pointer;
 }

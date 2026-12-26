@@ -1,51 +1,105 @@
-import { forwardRef, memo, useContext, useImperativeHandle, useState } from 'react';
+import React, { memo, useEffect, useImperativeHandle, useMemo, useState } from 'react';
 
+import DieIcon from '@/assets/icons/die.svg?react';
 import RefreshIcon from '@/assets/icons/refresh.svg?react';
-import { DiceContext } from '@/context/DiceContext';
 import { useDiceBox } from '@/hooks/dice/useDiceBox';
-import type { DiceRoll, DiceRollResult } from '@3d-dice/dice-box-typed';
-import { Button } from '@radix-ui/themes';
+import type { DiceRoll, DiceRollResult, DiceRollWithValue } from '@3d-dice/dice-box-typed';
+import { Button } from '@/components/shared/ui/Button/Button';
 import { useTranslation } from 'react-i18next';
 import styles from './DiceRoller.module.scss';
+import type { DiceTheme } from '@/utils/dice.utils';
+import { BaseDieType } from '@/types/shared/dice/DiceType';
+import { DiceRollerOverlay } from '@/components/shared/DiceRoller/DiceRollerOverlay/DiceRollerOverlay';
+import { DiceOptionsMenu } from '@/components/shared/DiceRoller/DiceOptionsMenu/DiceOptionsMenu';
 
 export interface DiceRollerRef {
   roll: (dice: DiceRoll[]) => Promise<DiceRollResult[]>;
 }
 
-const DiceRoller: React.FC = memo(
-  forwardRef<DiceRollerRef>((_, ref) => {
-    const { t } = useTranslation('dice');
-    const { diceTheme } = useContext(DiceContext);
+interface Props {
+  theme: DiceTheme;
+  value?: DiceRollWithValue[];
+  allowRolling?: boolean;
+  optionsMenuPosition?: 'left' | 'right' | null;
+  ref?: React.Ref<DiceRollerRef>;
+}
 
-    const { diceBox, diceLoading } = useDiceBox(diceTheme);
-    const [rollResults, setRollResults] = useState<number | null>(null);
+const DiceRoller: React.FC<Props> = memo(
+  ({ theme, value = null, allowRolling = true, optionsMenuPosition = null, ref }) => {
+    const { t } = useTranslation('dice');
+
+    const { diceBox, diceLoading, diceInitError } = useDiceBox(theme);
+
+    const [rollNotation, setRollNotation] = useState<DiceRoll[]>([]);
+    const [rollResults, setRollResults] = useState<DiceRollResult[] | null>(null);
+    const [diceRolling, setDiceRolling] = useState<boolean>(false);
+
+    const usedDiceTypes = useMemo(() => {
+      return !rollResults ? rollNotation.map((roll) => roll.sides) : [];
+    }, [rollResults, rollNotation]);
+
+    const onAddDie = (dieType: BaseDieType) => {
+      if (!rollNotation.length) {
+        diceBox?.clear();
+        setRollResults(null);
+      }
+
+      setRollNotation((prev) => [...prev, { dieId: crypto.randomUUID(), sides: dieType, qty: 1 }]);
+    };
 
     const onRoll = async () => {
       if (!diceBox) {
         return;
       }
 
+      setDiceRolling(true);
       setRollResults(null);
-      const results = await diceBox.roll([
-        { qty: 2, sides: 100 },
-        { qty: 1, sides: 6 },
-      ]);
 
-      await diceBox.clear();
+      try {
+        diceBox.clear();
 
-      const parsed = results.reduce((acc, val) => {
-        const { groupId, ...data } = val;
-        // @ts-ignore
-        acc.push(data);
-        return acc;
-      }, []);
+        const results = await diceBox.roll(rollNotation);
 
-      setTimeout(async () => {
-        await diceBox.showResults(parsed, { newStartPoint: false });
-      }, 1000);
+        setRollNotation([]);
+        setRollResults(results);
+      } catch (err) {
+        console.error('Error during dice roll:', err);
+      } finally {
+        setDiceRolling(false);
+      }
+    };
 
-      // const total = results.reduce((sum, roll) => sum + roll.value, 0);
-      // setRollResults(total);
+    const onGroupReroll = async (diceGroup: DiceRollResult[]) => {
+      if (!diceBox) return;
+
+      setDiceRolling(true);
+
+      try {
+        const rerolled = await diceBox.reroll(
+          diceGroup.map((val) => ({
+            dieId: val.dieId,
+            value: val.value,
+            dieType: val.dieType,
+            groupId: val.groupId,
+            rollId: val.rollId,
+            sides: val.sides,
+            theme: val.theme,
+            themeColor: val.themeColor,
+          })),
+          { remove: true },
+        );
+
+        setRollResults((prev) => {
+          if (!prev) return prev;
+          return prev.map(
+            (die) => rerolled.find((rerolledDie) => rerolledDie.dieId === die.dieId) ?? die,
+          );
+        });
+      } catch (err) {
+        console.error('Error during dice reroll:', err);
+      } finally {
+        setDiceRolling(false);
+      }
     };
 
     useImperativeHandle(ref, () => ({
@@ -57,22 +111,89 @@ const DiceRoller: React.FC = memo(
       },
     }));
 
+    useEffect(() => {
+      if (!diceBox) return;
+
+      let cancelled = false;
+      const showValue = async () => {
+        if (value && !cancelled) await diceBox.showResults(value);
+      };
+
+      showValue();
+
+      return () => {
+        cancelled = true;
+        diceBox.clear();
+      };
+    }, [diceBox, value, theme]);
+
     return (
       <div className={styles.container}>
-        <div id="dice-box" className={styles.diceBox}>
-          {rollResults !== null && <div className={styles.resultsWrapper}>{rollResults}</div>}
+        {optionsMenuPosition === 'left' && (
+          <DiceOptionsMenu usedDiceTypes={usedDiceTypes} onAddDie={onAddDie} />
+        )}
+
+        <div className={styles.rollerContainer}>
+          <div id="dice-box" className={styles.diceBox}>
+            {diceInitError ? (
+              t('error')
+            ) : (
+              <DiceRollerOverlay
+                rollNotation={rollNotation}
+                rollResults={rollResults}
+                diceRolling={diceRolling}
+                onRemoveRoll={(id) =>
+                  setRollNotation((prev) => prev.filter((roll) => roll.dieId !== id))
+                }
+                onClearRollNotation={() => setRollNotation([])}
+                onGroupReroll={onGroupReroll}
+                onClearRollResults={() => {
+                  diceBox?.clear();
+                  setRollResults(null);
+                }}
+              />
+            )}
+          </div>
+
+          {allowRolling && (
+            <div className={styles.actions}>
+              <Button
+                className={styles.rollButton}
+                disabled={
+                  (!rollNotation.length && !rollResults) ||
+                  diceLoading ||
+                  diceInitError ||
+                  diceRolling
+                }
+                size="lg"
+                onClick={rollResults ? () => onGroupReroll(rollResults) : onRoll}
+              >
+                {rollResults ? (
+                  <>
+                    <RefreshIcon className={styles.refreshIcon} />
+                    <span>{t('reroll-dice')}</span>
+                  </>
+                ) : (
+                  <>
+                    <DieIcon className={styles.rollDiceIcon} />
+                    <span>
+                      {diceInitError ? t('error') : diceLoading ? t('loading') : t('roll-dice')}
+                    </span>
+                  </>
+                )}
+              </Button>
+            </div>
+          )}
         </div>
 
-        <RefreshIcon className={styles.refreshIcon} onClick={onRoll} />
-
-        <Button onClick={onRoll} disabled={diceLoading}>
-          {diceLoading ? t('loading') : t('roll')}
-        </Button>
+        {optionsMenuPosition === 'right' && (
+          <DiceOptionsMenu usedDiceTypes={usedDiceTypes} onAddDie={onAddDie} />
+        )}
       </div>
     );
-  }),
+  },
 );
 
 DiceRoller.displayName = 'DiceRoller';
 
-export default DiceRoller;
+export { DiceRoller };

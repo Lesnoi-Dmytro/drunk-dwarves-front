@@ -6,7 +6,7 @@ export function useDebounce<T>(
   onChange?: (newValue: T) => void,
 ): { data: T; setData: (newValue: T) => void } {
   const [data, setData] = useState<T>(value);
-  const [currentTimeout, setCurrentTimeout] = useState<NodeJS.Timeout | null>(null);
+  const [currentTimeout, setCurrentTimeout] = useState<number | null>(null);
 
   const onDataChange = (newValue: T) => {
     if (currentTimeout) {

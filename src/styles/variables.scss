@@ -1,15 +1,9 @@
 @use 'sass:map';
 
-// Colors
-$dark-purple: #251535;
-$deep-purple: #352055;
-$medium-purple: #604b70;
-$light-purple: #8e6bac;
-$dark: #000;
-$white: #fff;
-
 // Box-shadow
-$box-shadow: 0px 4px 25px rgba(0, 184, 178, 0.05), 0px 4px 25px rgba(0, 0, 0, 0.05);
+$box-shadow:
+  0px 4px 25px rgba(0, 184, 178, 0.05),
+  0px 4px 25px rgba(0, 0, 0, 0.05);
 
 // Container properties
 $border-radius: 8px;

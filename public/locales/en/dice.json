@@ -1,4 +1,6 @@
 {
+  "assets-error": "Error loading assets",
   "loading": "Loading...",
-  "roll": "Roll Dice"
+  "roll-dice": "Roll Dice",
+  "reroll-dice": "Reroll Dice"
 }

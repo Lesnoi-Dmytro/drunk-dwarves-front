@@ -1,0 +1,59 @@
+@use '@styles/mixins' as mixins;
+@use '@styles/variables' as vars;
+
+@layer components {
+  .container {
+    display: flex;
+    align-items: center;
+    height: 32px;
+    border: 1px solid var(--neutral-border-alpha);
+    border-radius: vars.$border-radius;
+    background: var(--neutral-surface);
+    cursor: text;
+
+    // Only the input draws the ring here, focused slot buttons keep their own.
+    &:has(.input:focus) {
+      outline: 2px solid var(--primary-border-strong);
+      outline-offset: -1px;
+    }
+
+    &:has(.input:disabled) {
+      background: var(--neutral-element-alpha);
+      cursor: not-allowed;
+    }
+  }
+
+  .input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0 8px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+
+    &::placeholder {
+      color: var(--neutral-solid);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  .slot {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+    padding: 0 4px;
+    color: var(--neutral-text-muted);
+
+    :where(svg) {
+      @include mixins.icon-size(16px);
+    }
+  }
+}

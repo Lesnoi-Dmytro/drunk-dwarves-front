@@ -1,4 +1,4 @@
-import { createContext, useEffect, useState } from 'react';
+import { createContext, useEffect, useLayoutEffect, useState } from 'react';
 
 export const ThemeOption = {
   LIGHT: 'light',
@@ -34,23 +34,7 @@ interface Props {
   children: React.ReactNode;
 }
 
-// function setDarkDocumentTheme() {
-//   document.body.classList.add('dark');
-// }
-
-// function removeDarkDocumentTheme() {
-//   document.body.classList.remove('dark');
-// }
-
 const darkPreferedMatcher = window.matchMedia('(prefers-color-scheme: dark)');
-
-// function preferedThemeEventListener(event: MediaQueryListEvent) {
-//   if (event.matches) {
-//     setDarkDocumentTheme();
-//   } else {
-//     removeDarkDocumentTheme();
-//   }
-// }
 
 const themeKey = 'theme_type';
 
@@ -77,6 +61,14 @@ export const ThemeContextProvider: React.FC<Props> = ({ children }) => {
     setTheme(theme);
     setComputedTheme(computeTheme(theme));
   };
+
+  // On <html> so that portaled content (popovers, menus) picks up the theme too.
+  useLayoutEffect(() => {
+    const { classList } = document.documentElement;
+
+    classList.toggle(ThemeOption.LIGHT, computedTheme === ThemeOption.LIGHT);
+    classList.toggle(ThemeOption.DARK, computedTheme === ThemeOption.DARK);
+  }, [computedTheme]);
 
   useEffect(() => {
     if (theme === 'system') {

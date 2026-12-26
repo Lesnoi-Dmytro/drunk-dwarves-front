@@ -1,27 +1,28 @@
+import SearchIcon from '@/assets/icons/search.svg?react';
+import { Input } from '@/components/shared/ui/Input/Input';
 import styles from './GamesList.module.scss';
+import { useTranslation } from 'react-i18next';
 
 const GamesList: React.FC = () => {
-  // const { t } = useTranslation();
+  const { t } = useTranslation();
 
   return (
     <div className={styles.container}>
-      {/* <div className={styles.searchContainer}>
+      <div className={styles.searchContainer}>
         <Input
           placeholder={`${t('search')}...`}
+          aria-label={t('search')}
           className={styles.search}
-          endAdornment={
-            <SearchIcon className={styles.icon} onClick={() => console.log('Search clicked')} />
-          }
+          leftSlot={<SearchIcon />}
         />
       </div>
-      <DiceRoller />
       <div className={styles.projectsContainer}>
-        <Card className={styles.projectCard}>Test</Card>
-        <Card className={styles.projectCard}>Test</Card>
-        <Card className={styles.projectCard}>Test</Card>
-        <Card className={styles.projectCard}>Test</Card>
-        <Card className={styles.projectCard}>Test</Card>
-      </div> */}
+        <div className={styles.projectCard}>Test</div>
+        <div className={styles.projectCard}>Test</div>
+        <div className={styles.projectCard}>Test</div>
+        <div className={styles.projectCard}>Test</div>
+        <div className={styles.projectCard}>Test</div>
+      </div>
     </div>
   );
 };

@@ -1,0 +1,60 @@
+<svg
+  width="24"
+  height="24"
+  viewBox="0 0 135.46666 135.46667"
+  version="1.1"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <g>
+    <path
+      d="M 103.13472,103.88662 85.5022,120.82047 114.9588,103.88662 Z"
+      fill="currentColor"
+      fill-opacity="1"
+    />
+    <path
+      d="M 20.111434,102.9963 49.568551,119.92963 31.935518,102.9963 Z"
+      fill="currentColor"
+      fill-opacity="1"
+    />
+    <path
+      d="M 39.574329,102.9963 67.000045,129.33216 94.425761,102.9963 Z"
+      fill="currentColor"
+      fill-opacity="1"
+    />
+    <path
+      d="M 12.845728,50.421729 V 97.705147 H 29.27935 Z"
+      fill="currentColor"
+      fill-opacity="1"
+    />
+    <path
+      d="M 13.921631,37.396684 33.480644,93.671802 62.648372,37.396684 Z"
+      fill="currentColor"
+      fill-opacity="1"
+    />
+    <path
+      d="M 67.000045,40.499854 37.351725,97.705147 H 96.648364 Z"
+      fill="currentColor"
+      fill-opacity="1"
+    />
+    <path
+      d="M 71.351717,37.396684 100.51945,93.671802 120.07794,37.396684 Z"
+      fill="currentColor"
+      fill-opacity="1"
+    />
+    <path
+      d="m 121.15436,50.421729 -16.43362,47.283418 h 16.43362 z"
+      fill="currentColor"
+      fill-opacity="1"
+    />
+    <path
+      d="M 69.646395,6.5820272 V 32.103467 h 44.265515 z"
+      fill="currentColor"
+      fill-opacity="1"
+    />
+    <path
+      d="M 64.353695,6.5820272 20.087663,32.103467 h 44.266032 z"
+      fill="currentColor"
+      fill-opacity="1"
+    />
+  </g>
+</svg>

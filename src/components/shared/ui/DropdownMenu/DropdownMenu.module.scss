@@ -1,0 +1,58 @@
+@use '@styles/mixins' as mixins;
+@use '@styles/popup' as popup;
+
+@layer components {
+  .content {
+    @include popup.surface();
+    min-width: 128px;
+    padding: 4px;
+  }
+
+  .item {
+    @include popup.item();
+    position: relative;
+    padding: 0 8px;
+  }
+
+  .selectableItem {
+    padding-left: 24px;
+  }
+
+  .label {
+    display: flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 8px;
+    color: var(--neutral-text-muted);
+    font-size: 14px;
+  }
+
+  .icon {
+    @include mixins.icon-size(16px);
+    display: inline-flex;
+    flex-shrink: 0;
+
+    svg {
+      @include mixins.icon-size(16px);
+    }
+  }
+
+  .indicator {
+    position: absolute;
+    left: 8px;
+    font-size: 12px;
+  }
+
+  .chevron {
+    @include mixins.icon-size(16px);
+    flex-shrink: 0;
+    margin-left: auto;
+    margin-right: -4px;
+  }
+
+  .separator {
+    height: 1px;
+    margin: 4px 0;
+    background: var(--neutral-border-subtle-alpha);
+  }
+}

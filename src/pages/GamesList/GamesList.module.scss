@@ -9,16 +9,11 @@
   .searchContainer {
     @include mixins.flex-row(center, center);
     width: 100%;
-    box-shadow: 0 5px 10px 0 vars.$dark-purple;
     z-index: 1;
     padding-bottom: 20px;
 
     .search {
       width: 500px;
-    }
-
-    .icon {
-      cursor: pointer;
     }
   }
 

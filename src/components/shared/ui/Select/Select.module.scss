@@ -1,0 +1,53 @@
+@use '@styles/mixins' as mixins;
+@use '@styles/popup' as popup;
+@use '@styles/variables' as vars;
+
+@layer components {
+  .trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 32px;
+    padding: 0 8px 0 12px;
+    border: 1px solid var(--neutral-border-alpha);
+    border-radius: vars.$border-radius;
+    background: var(--neutral-surface);
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--primary-border-strong);
+      outline-offset: -1px;
+    }
+  }
+
+  .chevron {
+    @include mixins.icon-size(16px);
+    flex-shrink: 0;
+  }
+
+  .content {
+    @include popup.surface();
+    min-width: var(--radix-select-trigger-width);
+    max-height: var(--radix-select-content-available-height);
+    overflow: hidden;
+  }
+
+  .viewport {
+    padding: 8px;
+  }
+
+  .item {
+    @include popup.item();
+    position: relative;
+  }
+
+  .indicator {
+    position: absolute;
+    left: 8px;
+    font-size: 12px;
+  }
+}

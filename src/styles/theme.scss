@@ -1,0 +1,171 @@
+@use 'sass:list';
+
+$roles: (
+  'bg',
+  'bg-subtle',
+  'element',
+  'element-hover',
+  'element-active',
+  'border-subtle',
+  'border',
+  'border-strong',
+  'solid',
+  'solid-hover',
+  'text-muted',
+  'text'
+);
+
+$primary-light: (
+  #fafefd,
+  #f3fbf9,
+  #e1f8f3,
+  #cef3eb,
+  #baeae0,
+  #a3ded2,
+  #86cdc0,
+  #57b9a9,
+  #059484,
+  #008978,
+  #007f70,
+  #133c36
+);
+$primary-light-alpha: (
+  #00cc9905,
+  #00aa800c,
+  #00c4991e,
+  #00c19731,
+  #00b28d45,
+  #00a4835c,
+  #00967b79,
+  #00957da8,
+  #009282fa,
+  #008978,
+  #007f70,
+  #002c26ec
+);
+$primary-dark: (
+  #121a18,
+  #14201d,
+  #10302a,
+  #043d35,
+  #094940,
+  #14574d,
+  #1d695e,
+  #207f71,
+  #07dfc5,
+  #00d4ba,
+  #00d8bf,
+  #acf1e3
+);
+$primary-dark-alpha: (
+  #db000005,
+  #e9d2ab07,
+  #24fbce18,
+  #00fad127,
+  #00fdd934,
+  #25fcdc44,
+  #3afde158,
+  #37ffe270,
+  #06fee1dc,
+  #00ffdfcf,
+  #00fee1d4,
+  #b6fef0f0
+);
+
+$neutral-light: (
+  #fbfdfc,
+  #f7f9f8,
+  #eef1f0,
+  #e6e9e8,
+  #dfe2e0,
+  #d7dad9,
+  #cbcfcd,
+  #b8bcba,
+  #868e8b,
+  #7c8481,
+  #5f6563,
+  #1a211e
+);
+$neutral-light-alpha: (
+  #00804004,
+  #00402008,
+  #002d1e11,
+  #001f1519,
+  #00180820,
+  #00140d28,
+  #00140a34,
+  #000f0847,
+  #00110b79,
+  #00100a83,
+  #000a07a0,
+  #000805e5
+);
+$neutral-dark: (
+  #101211,
+  #171918,
+  #202221,
+  #272a29,
+  #2e3130,
+  #373b39,
+  #444947,
+  #5b625f,
+  #63706b,
+  #717d79,
+  #adb5b2,
+  #eceeed
+);
+$neutral-dark-alpha: (
+  #00000000,
+  #f0f2f108,
+  #f3f5f412,
+  #f2fefd1a,
+  #f1fbfa22,
+  #edfbf42d,
+  #edfcf73c,
+  #ebfdf657,
+  #dffdf266,
+  #e5fdf674,
+  #f4fefbb0,
+  #fdfffeed
+);
+
+@mixin palette($name, $solid, $alpha) {
+  @for $i from 1 through list.length($roles) {
+    $role: list.nth($roles, $i);
+    --#{$name}-#{$role}: #{list.nth($solid, $i)};
+    --#{$name}-#{$role}-alpha: #{list.nth($alpha, $i)};
+  }
+}
+
+:root,
+.light,
+.light-theme {
+  color-scheme: light;
+
+  @include palette('primary', $primary-light, $primary-light-alpha);
+  @include palette('neutral', $neutral-light, $neutral-light-alpha);
+
+  --primary-on-solid: #fff;
+  --primary-surface: #f0faf8cc;
+  --neutral-on-solid: #fff;
+  --neutral-surface: #ffffffcc;
+
+  --app-bg: #f7fafa;
+  --shadow-popup: 0 12px 32px -16px rgba(0, 0, 0, 0.3), 0 12px 60px rgba(0, 0, 0, 0.15);
+}
+
+.dark,
+.dark-theme {
+  color-scheme: dark;
+
+  @include palette('primary', $primary-dark, $primary-dark-alpha);
+  @include palette('neutral', $neutral-dark, $neutral-dark-alpha);
+
+  --primary-on-solid: #062822;
+  --primary-surface: #1a252180;
+  --neutral-on-solid: #101211;
+  --neutral-surface: #1e201f80;
+
+  --app-bg: #0e1b19;
+  --shadow-popup: 0 12px 32px -16px rgba(0, 0, 0, 0.6), 0 12px 60px rgba(0, 0, 0, 0.5);
+}
